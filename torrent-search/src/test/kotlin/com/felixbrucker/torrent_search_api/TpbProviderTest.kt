@@ -1,33 +1,13 @@
 package com.felixbrucker.torrent_search_api
 
-import android.net.Uri
-import io.mockk.*
 import kotlinx.coroutines.test.runTest
-import org.junit.After
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
 
 class TpbProviderTest {
 
     private val provider = TpbProvider()
-
-    @Before
-    fun setup() {
-        // Mock Uri for JVM tests as it is an Android API
-        mockkStatic(Uri::class)
-        every { Uri.parse(any()) } answers {
-            val uri = mockk<Uri>()
-            every { uri.toString() } returns firstArg()
-            uri
-        }
-    }
-
-    @After
-    fun tearDown() {
-        unmockkAll()
-    }
 
     @Test
     fun `search ubuntu on TPB returns results`() = runTest {

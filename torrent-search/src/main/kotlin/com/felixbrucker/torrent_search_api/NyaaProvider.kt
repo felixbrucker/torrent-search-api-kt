@@ -1,6 +1,5 @@
 package com.felixbrucker.torrent_search_api
 
-import androidx.core.net.toUri
 import java.net.URLEncoder
 import java.time.Instant
 import java.time.LocalDateTime

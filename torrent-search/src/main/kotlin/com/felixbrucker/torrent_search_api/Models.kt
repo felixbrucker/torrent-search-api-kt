@@ -1,6 +1,6 @@
 package com.felixbrucker.torrent_search_api
 
-import android.net.Uri
+import java.net.URI
 import java.time.Instant
 
 /**
@@ -9,7 +9,7 @@ import java.time.Instant
 data class SearchResultItem(
     val name: String,
     val uploadedAt: Instant,
-    val uri: Uri,
+    val uri: URI,
     val sizeInBytes: Long,
     val seeder: Int,
     val leecher: Int,

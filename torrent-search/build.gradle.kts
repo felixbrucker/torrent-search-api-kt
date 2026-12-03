@@ -1,57 +1,30 @@
 import org.gradle.api.publish.maven.MavenPublication
 
 plugins {
-    alias(libs.plugins.androidLibrary)
+    alias(libs.plugins.kotlinJvm)
+    id("java-library")
     id("maven-publish")
 }
 
-android {
-    namespace = "com.felixbrucker.torrent_search_api"
-    compileSdk = 37
-
-    defaultConfig {
-        minSdk = 35
-
-        consumerProguardFiles("consumer-rules.pro")
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    publishing {
-        singleVariant("release") {
-            withSourcesJar()
-        }
-    }
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+    withSourcesJar()
 }
 
-afterEvaluate {
-    publishing {
-        publications {
-            register<MavenPublication>("release") {
-                groupId = "com.github.felixbrucker"
-                artifactId = "torrent-search-api-kt"
-                version = "1.0.2"
+publishing {
+    publications {
+        register<MavenPublication>("maven") {
+            groupId = "com.github.felixbrucker"
+            artifactId = "torrent-search-api-kt"
+            version = "2.0.0"
 
-                from(components["release"])
-            }
+            from(components["java"])
         }
     }
 }
 
 dependencies {
-    implementation(libs.androidx.core.ktx)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.okhttp)
     implementation(libs.jsoup)
