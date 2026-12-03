@@ -2,8 +2,19 @@ import org.gradle.api.publish.maven.MavenPublication
 
 plugins {
     alias(libs.plugins.kotlinJvm)
+    alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.buildconfig)
     id("java-library")
     id("maven-publish")
+}
+
+val libVersion = "2.0.0"
+
+version = libVersion
+
+buildConfig {
+    packageName("com.felixbrucker.torrent_search_api")
+    buildConfigField("VERSION", libVersion)
 }
 
 java {
@@ -17,7 +28,7 @@ publishing {
         register<MavenPublication>("maven") {
             groupId = "com.github.felixbrucker"
             artifactId = "torrent-search-api-kt"
-            version = "2.0.0"
+            version = libVersion
 
             from(components["java"])
         }
@@ -26,6 +37,7 @@ publishing {
 
 dependencies {
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.okhttp)
     implementation(libs.jsoup)
 

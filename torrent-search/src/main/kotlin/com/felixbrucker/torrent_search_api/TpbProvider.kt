@@ -5,7 +5,7 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-class TpbProvider : TorrentProvider {
+class TpbProvider: TorrentProvider {
     private val baseUrl = "https://tpb.party"
 
     override suspend fun search(

@@ -6,7 +6,7 @@ import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 
-class NyaaProvider : TorrentProvider {
+class NyaaProvider: TorrentProvider {
     private val baseUrl = "https://nyaa.si"
 
     override suspend fun search(

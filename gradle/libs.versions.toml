@@ -1,14 +1,17 @@
 [versions]
 junit = "4.13.2"
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 kotlinxCoroutinesTest = "1.11.0"
 kotlinxCoroutinesCore = "1.11.0"
-okhttp = "5.5.0"
-jsoup = "1.23.2"
-mockk = "1.14.11"
+kotlinxSerializationJson = "1.13.0"
+okhttp = "5.5.1"
+jsoup = "1.24.1"
+mockk = "1.14.12"
+buildconfig = "6.1.2"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutinesTest" }
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutinesCore" }
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
@@ -17,3 +20,5 @@ mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 
 [plugins]
 kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+buildconfig = { id = "com.github.gmazzo.buildconfig", version.ref = "buildconfig" }
