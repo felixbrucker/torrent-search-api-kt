@@ -6,7 +6,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 class TpbProvider: TorrentProvider {
-    private val baseUrl = "https://tpb.party"
+    private val baseUrl = "https://piratebay.party"
 
     override suspend fun search(
         term: String,
@@ -95,7 +95,7 @@ class TpbProvider: TorrentProvider {
     }
 
     private fun parseTpbDate(datePart: String): Instant {
-        val zoneId = ZoneId.of("UTC+02:00")
+        val zoneId = ZoneId.of("UTC+00:00")
         val now = LocalDateTime.now(zoneId)
 
         val dateStr = datePart.replace("\u00a0", " ").replace("&nbsp;", " ").trim()
