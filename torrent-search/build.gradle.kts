@@ -8,7 +8,7 @@ plugins {
     id("maven-publish")
 }
 
-val libVersion = "2.0.0"
+val libVersion = "2.0.1"
 
 version = libVersion
 
