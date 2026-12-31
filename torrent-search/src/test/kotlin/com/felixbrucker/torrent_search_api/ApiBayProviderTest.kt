@@ -3,11 +3,19 @@ package com.felixbrucker.torrent_search_api
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeFalse
+import org.junit.Before
 import org.junit.Test
 
 class ApiBayProviderTest {
 
     private val provider = ApiBayProvider()
+    private val isCi = System.getenv("CI") != null || System.getenv("GITHUB_ACTIONS") != null
+
+    @Before
+    fun skipOnCi() {
+        assumeFalse("Skipping ApiBay tests on CI because apibay.org domain is blocked", isCi)
+    }
 
     @Test
     fun `search ubuntu on ApiBay returns results`() = runTest {
