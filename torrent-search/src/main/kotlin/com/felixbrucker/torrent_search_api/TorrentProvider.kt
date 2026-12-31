@@ -19,4 +19,11 @@ interface TorrentProvider {
         page: Int? = null,
         orderBy: OrderBy? = OrderBy.SeederDescending
     ): Result<PaginatedSearchResult>
+
+    /**
+     * Checks if the provider is currently available and functioning.
+     *
+     * @return A [Result] containing [Unit] on success, or a failure with the error.
+     */
+    suspend fun isAvailable(): Result<Unit>
 }

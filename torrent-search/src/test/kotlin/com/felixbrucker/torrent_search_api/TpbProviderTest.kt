@@ -39,4 +39,21 @@ class TpbProviderTest {
         val searchResult = result.getOrThrow()
         assertTrue("Results should not be empty for category search", searchResult.results.isNotEmpty())
     }
+
+    @Test
+    fun `isAvailable on TPB returns success`() = runTest {
+        val result = provider.isAvailable()
+
+        assertTrue("isAvailable should be successful. Error: ${result.exceptionOrNull()?.message}", result.isSuccess)
+    }
+
+    @Test
+    fun `MIRRORS list contains expected mirror urls`() {
+        assertTrue(TpbProvider.MIRRORS.contains("https://thepiratebay.xyz"))
+        assertTrue(TpbProvider.MIRRORS.contains("https://thepiratebay.party"))
+        assertTrue(TpbProvider.MIRRORS.contains("https://thepiratebay.foundation"))
+        assertTrue(TpbProvider.MIRRORS.contains("https://piratebayproxy.live"))
+        assertTrue(TpbProvider.MIRRORS.contains("https://pirateproxylive.org"))
+        assertTrue(TpbProvider.MIRRORS.contains("https://thepiratebay11.com"))
+    }
 }

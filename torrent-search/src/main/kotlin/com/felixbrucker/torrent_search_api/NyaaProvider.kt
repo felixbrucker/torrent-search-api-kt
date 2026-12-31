@@ -67,6 +67,8 @@ class NyaaProvider: TorrentProvider {
         )
     }
 
+    override suspend fun isAvailable(): Result<Unit> = search("One Piece").map { }
+
     private fun mapCategory(category: Category?): String = when (category) {
         Category.VIDEO, null -> "0_0"
         Category.ANIME_ENGLISH_TRANSLATED -> "1_2"

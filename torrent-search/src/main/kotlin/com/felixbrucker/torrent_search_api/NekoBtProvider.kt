@@ -65,6 +65,8 @@ class NekoBtProvider: TorrentProvider {
         )
     }
 
+    override suspend fun isAvailable(): Result<Unit> = search("One Piece").map { }
+
     private fun mapSort(orderBy: OrderBy?): String = when (orderBy) {
         OrderBy.SeederDescending -> "seeders"
         OrderBy.SeederAscending -> "seeders_asc"

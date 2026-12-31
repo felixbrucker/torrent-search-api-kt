@@ -38,4 +38,11 @@ class NekoBtProviderTest {
         val searchResult = result.getOrThrow()
         assertTrue("Results should not be empty for category search", searchResult.results.isNotEmpty())
     }
+
+    @Test
+    fun `isAvailable on NekoBT returns success`() = runTest {
+        val result = provider.isAvailable()
+
+        assertTrue("isAvailable should be successful. Error: ${result.exceptionOrNull()?.message}", result.isSuccess)
+    }
 }

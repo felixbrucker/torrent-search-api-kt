@@ -5,8 +5,9 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-class TpbProvider: TorrentProvider {
-    private val baseUrl = "https://piratebay.party"
+class TpbProvider(
+    val baseUrl: String = DEFAULT_BASE_URL
+) : TorrentProvider {
 
     override suspend fun search(
         term: String,
@@ -17,8 +18,9 @@ class TpbProvider: TorrentProvider {
         val tpbCategory = mapCategory(category)
         val tpbOrder = mapOrder(orderBy)
         val tpbPage = (page ?: 1)
+        val cleanBaseUrl = baseUrl.removeSuffix("/")
 
-        val url = "$baseUrl/search/$term/$tpbPage/$tpbOrder/$tpbCategory"
+        val url = "$cleanBaseUrl/search/$term/$tpbPage/$tpbOrder/$tpbCategory"
         val doc = ScraperUtils.fetchDocument(url)
         val rows = doc.select("table#searchResult tr").filter { it.select("td").isNotEmpty() }
 
@@ -80,6 +82,8 @@ class TpbProvider: TorrentProvider {
         )
     }
 
+    override suspend fun isAvailable(): Result<Unit> = search("ubuntu").map { }
+
     private fun mapCategory(category: Category?): Int = when (category) {
         Category.ANIME_ENGLISH_TRANSLATED, null -> 0
         Category.VIDEO -> 200
@@ -138,5 +142,17 @@ class TpbProvider: TorrentProvider {
 
     private fun parseTpbUploader(desc: String): String? {
         return desc.substringAfter("ULed by ").trim().takeIf { it.isNotEmpty() }
+    }
+
+    companion object {
+        const val DEFAULT_BASE_URL = "https://piratebay.party"
+        val MIRRORS: List<String> = listOf(
+            "https://thepiratebay.xyz",
+            "https://thepiratebay.party",
+            "https://thepiratebay.foundation",
+            "https://piratebayproxy.live",
+            "https://pirateproxylive.org",
+            "https://thepiratebay11.com"
+        )
     }
 }
